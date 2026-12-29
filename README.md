@@ -1,46 +1,41 @@
-# Prospect demo site starter
+# Mamba
 
-A plain HTML/CSS/JS template for building concept websites for potential clients
-and hosting them on GitHub Pages. There's no build step, so it works as-is.
+[![CI](https://github.com/NokulungaH/snake-game/actions/workflows/ci.yml/badge.svg)](https://github.com/NokulungaH/snake-game/actions/workflows/ci.yml)
+
+A snake game: steer the mamba, eat the mangoes, mind your tail. Plain HTML, CSS and
+JavaScript, with no libraries and no build step.
+
+Live: https://nokulungah.github.io/snake-game/
+
+## Playing
+
+- **Keyboard:** arrow keys or WASD to steer, Space to play or pause.
+- **Touch:** swipe on the board or use the on-screen arrows.
+- **Options:** three speeds, and solid or wrap-around edges. Each combination keeps its
+  own best score, saved in your browser.
+- The game pauses by itself if you switch tab or window.
+
+## Testing
+
+Every push runs the full suite on GitHub Actions.
+
+| Layer | Tool | What it covers |
+| --- | --- | --- |
+| Unit | Node's built-in test runner | Movement, growth, wall and tail collisions, wrap-around, quick double turns, blocked reversals, filling the board, food placement, speed curve |
+| End-to-end | Playwright (Chromium) | Controls, scoring, pausing, game over and replay, best scores and settings after a reload, damaged saved data |
+| Mobile | Playwright, Pixel 7 profile | Everything fits on one screen, on-screen arrows, swipes |
+| Accessibility | axe-core | WCAG 2.1 A/AA checks before, during and after a game |
+
+The browser tests use a fake clock and a fixed mango position, so every run plays out
+the same way. Retries are off: a flaky test is a bug to fix.
+
+```
+npm install
+npx playwright install chromium
+npm test
+```
 
 ## Structure
 
-```
-index.html        One-page site: hero, services, about, gallery, reviews, visit, contact
-css/styles.css    All styling. Re-theme via the variables at the top
-js/main.js        Mobile menu and scroll-reveal
-assets/           Favicon; put images in assets/img/
-CLAUDE.md         Instructions Claude Code reads at the start of every session
-robots.txt        Blocks search engines while it's a demo
-.nojekyll         Tells GitHub Pages to serve files untouched
-```
-
-## New prospect in 5 steps
-
-1. **Make the template a GitHub template repo (one time):** push this folder to a repo
-   called e.g. `site-starter`, then go to Settings → check **Template repository**.
-2. **Create the prospect's repo:** on the template's page, click **Use this template →
-   Create a new repository** (name it e.g. `joes-bakery-demo`, Public). Clone it to your computer.
-3. **Fill in `CLAUDE.md`:** the "Project facts" section at the top.
-4. **Build with Claude:** open the folder in the Claude desktop app's **Code** tab and ask,
-   e.g. *"Read CLAUDE.md, then turn this template into a site for this business. Pick a
-   palette and fonts that suit them."* Then iterate. Finish with *"commit and push"*.
-5. **Publish:** in the repo on GitHub go to Settings → Pages → Source: *Deploy from a
-   branch*, Branch: `main` / `(root)` → Save. After a minute it's live at
-   `https://YOUR-USERNAME.github.io/joes-bakery-demo/`.
-
-## Preview locally
-
-Open `index.html` in a browser, or run a tiny server from the folder:
-
-```
-python3 -m http.server 8000
-```
-
-then visit http://localhost:8000.
-
-## When a client signs
-
-Follow the **Going live** checklist at the bottom of `CLAUDE.md` (remove the demo
-banner and `noindex`, swap placeholders for real content, and connect a domain or move
-to Netlify / Vercel / Cloudflare Pages).
+- `js/core.js`: the rules, with no page access, so they can be tested on their own
+- `js/app.js`: drawing, controls, timing and saved scores
