@@ -119,7 +119,7 @@
     clearTimeout(timer);
     game = Core.createGame({ wrap: wallsEl.value === 'open' });
     status = 'ready';
-    showOverlay('Ready?', 'Eat mangoes. Mind your tail.', 'Play');
+    showOverlay('Ready?', 'Press Play, or just start steering.', 'Play');
     render();
   }
 

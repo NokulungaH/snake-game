@@ -3,6 +3,10 @@ const { test, expect } = require('./fixtures');
 test('board and direction buttons fit on one screen without sideways scrolling', async ({ game }) => {
   await expect(game.page.locator('.pad')).toBeInViewport({ ratio: 1 });
   await expect(game.frame).toBeInViewport({ ratio: 1 });
+  for (const name of ['Up', 'Down', 'Left', 'Right']) {
+    const box = await game.page.getByRole('button', { name, exact: true }).boundingBox();
+    expect(Math.min(box.width, box.height), name).toBeGreaterThanOrEqual(44);
+  }
   const overflow = await game.page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
   expect(overflow).toBeLessThanOrEqual(0);
 });
