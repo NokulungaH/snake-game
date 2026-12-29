@@ -3,188 +3,93 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Business Name | Tagline</title>
-  <meta name="description" content="One-sentence description of the business and where it serves.">
+  <title>Mamba | A snake game</title>
+  <meta name="description" content="Steer the mamba, eat the mangoes, mind your tail. A snake game for keyboard and touch.">
 
-  <!-- DEMO ONLY: keeps the concept site out of search engines. Remove when going live. -->
+  <!-- Keeps the site out of search engines. Remove (and update robots.txt) to make it findable. -->
   <meta name="robots" content="noindex, nofollow">
 
-  <meta property="og:title" content="Business Name">
-  <meta property="og:description" content="One-sentence description of the business.">
+  <meta property="og:title" content="Mamba | A snake game">
+  <meta property="og:description" content="Steer the mamba, eat the mangoes, mind your tail.">
   <meta property="og:type" content="website">
+  <meta property="og:url" content="https://nokulungah.github.io/snake-game/">
 
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-
+  <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to content</a>
+  <main class="layout">
+    <header class="title">
+      <h1>Mamba</h1>
+      <p>Eat the mangoes. Mind your tail.</p>
+    </header>
 
-  <!-- DEMO ONLY: remove when the client signs -->
-  <div class="demo-banner" role="note">
-    Concept preview designed for Business Name. Not the official site.
-  </div>
+    <dl class="scores">
+      <div><dt>Score</dt><dd id="score">0</dd></div>
+      <div><dt>Best</dt><dd id="best">0</dd></div>
+    </dl>
 
-  <header class="site-header">
-    <div class="container header-inner">
-      <a class="logo" href="#top" aria-label="Business Name home">Business&nbsp;Name</a>
-
-      <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">
-        <span class="nav-toggle-bar" aria-hidden="true"></span>
-        <span class="visually-hidden">Menu</span>
-      </button>
-
-      <nav id="site-nav" class="site-nav" aria-label="Main">
-        <ul>
-          <li><a href="#services">Services</a></li>
-          <li><a href="#about">About</a></li>
-          <li><a href="#gallery">Work</a></li>
-          <li><a href="#visit">Visit</a></li>
-          <li><a class="btn btn-small" href="#contact">Get in touch</a></li>
-        </ul>
-      </nav>
-    </div>
-  </header>
-
-  <main id="main">
-    <!-- HERO -->
-    <section class="hero" id="top">
-      <div class="container hero-inner">
-        <div class="hero-text">
-          <p class="eyebrow">City, Region</p>
-          <h1>A clear promise about what this business does best.</h1>
-          <p class="lead">One or two sentences that say who it's for and why they should choose it.</p>
-          <div class="hero-actions">
-            <a class="btn" href="#contact">Primary action</a>
-            <a class="btn btn-ghost" href="#services">See services</a>
-          </div>
+    <section class="play" aria-label="Game">
+      <div class="frame" id="frame">
+        <canvas id="board" width="640" height="640" tabindex="0" role="img" aria-label="Game board. Steer with the arrow keys."></canvas>
+        <div class="overlay" id="overlay">
+          <h2 id="overlay-title">Ready?</h2>
+          <p id="overlay-text">Eat mangoes. Mind your tail.</p>
+          <button class="btn btn-main" id="overlay-button" type="button">Play</button>
         </div>
-        <div class="hero-media">
-          <div class="placeholder-img" role="img" aria-label="Hero image placeholder">Hero image</div>
-        </div>
+      </div>
+
+      <div class="pad" role="group" aria-label="Direction buttons">
+        <button type="button" data-dir="up" aria-label="Up"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6l8 11H4z"/></svg></button>
+        <button type="button" data-dir="left" aria-label="Left"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12l11-8v16z"/></svg></button>
+        <button type="button" data-dir="down" aria-label="Down"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 18L4 7h16z"/></svg></button>
+        <button type="button" data-dir="right" aria-label="Right"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 12L7 20V4z"/></svg></button>
       </div>
     </section>
 
-    <!-- SERVICES -->
-    <section class="section" id="services">
-      <div class="container">
-        <div class="section-head">
-          <p class="eyebrow">What we do</p>
-          <h2>Services</h2>
-        </div>
-        <ul class="card-grid">
-          <li class="card reveal">
-            <h3>Service one</h3>
-            <p>Short, benefit-led description of this service.</p>
-          </li>
-          <li class="card reveal">
-            <h3>Service two</h3>
-            <p>Short, benefit-led description of this service.</p>
-          </li>
-          <li class="card reveal">
-            <h3>Service three</h3>
-            <p>Short, benefit-led description of this service.</p>
-          </li>
-        </ul>
+    <section class="panel" aria-label="Options">
+      <div class="actions">
+        <button class="btn" id="pause" type="button" disabled>Pause</button>
+        <button class="btn" id="restart" type="button" disabled>New game</button>
       </div>
-    </section>
 
-    <!-- ABOUT -->
-    <section class="section section-alt" id="about">
-      <div class="container split">
-        <div class="placeholder-img reveal" role="img" aria-label="About image placeholder">About image</div>
-        <div class="reveal">
-          <p class="eyebrow">Our story</p>
-          <h2>About Business Name</h2>
-          <p>Use real, public information about the business: how it started, what makes it different, who runs it. Don't invent details.</p>
-          <p>A second short paragraph on values, approach or community.</p>
-        </div>
+      <div class="settings">
+        <label for="speed">Speed
+          <select id="speed">
+            <option value="relaxed">Relaxed</option>
+            <option value="normal" selected>Normal</option>
+            <option value="fast">Fast</option>
+          </select>
+        </label>
+        <label for="walls">Edges
+          <select id="walls">
+            <option value="solid" selected>Solid walls</option>
+            <option value="open">Wrap around</option>
+          </select>
+        </label>
       </div>
-    </section>
 
-    <!-- GALLERY -->
-    <section class="section" id="gallery">
-      <div class="container">
-        <div class="section-head">
-          <p class="eyebrow">Recent work</p>
-          <h2>Gallery</h2>
-        </div>
-        <div class="gallery">
-          <div class="placeholder-img reveal" role="img" aria-label="Gallery image placeholder">Image</div>
-          <div class="placeholder-img reveal" role="img" aria-label="Gallery image placeholder">Image</div>
-          <div class="placeholder-img reveal" role="img" aria-label="Gallery image placeholder">Image</div>
-          <div class="placeholder-img reveal" role="img" aria-label="Gallery image placeholder">Image</div>
-        </div>
-      </div>
-    </section>
-
-    <!-- REVIEWS: real, public reviews only -->
-    <section class="section section-alt" id="reviews">
-      <div class="container">
-        <div class="section-head">
-          <p class="eyebrow">Kind words</p>
-          <h2>What customers say</h2>
-        </div>
-        <div class="card-grid">
-          <blockquote class="card quote reveal">
-            <p>[Real customer review goes here, with permission or from a public source]</p>
-            <footer>[Name, source]</footer>
-          </blockquote>
-          <blockquote class="card quote reveal">
-            <p>[Real customer review goes here, with permission or from a public source]</p>
-            <footer>[Name, source]</footer>
-          </blockquote>
-        </div>
-      </div>
-    </section>
-
-    <!-- VISIT -->
-    <section class="section" id="visit">
-      <div class="container split">
-        <div class="reveal">
-          <p class="eyebrow">Find us</p>
-          <h2>Visit</h2>
-          <address>
-            123 Street Name<br>
-            City, Postcode
-          </address>
-          <table class="hours">
-            <caption class="visually-hidden">Opening hours</caption>
-            <tbody>
-              <tr><th scope="row">Mon–Fri</th><td>9:00 – 17:00</td></tr>
-              <tr><th scope="row">Saturday</th><td>10:00 – 14:00</td></tr>
-              <tr><th scope="row">Sunday</th><td>Closed</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <div class="placeholder-img map reveal" role="img" aria-label="Map placeholder">Map</div>
-      </div>
-    </section>
-
-    <!-- CONTACT -->
-    <section class="section cta" id="contact">
-      <div class="container cta-inner reveal">
-        <h2>Ready to get started?</h2>
-        <p>Call or email and we'll get back to you within one working day.</p>
-        <div class="hero-actions">
-          <a class="btn btn-light" href="tel:+10000000000">Call 000 000 0000</a>
-          <a class="btn btn-ghost-light" href="mailto:hello@example.com">hello@example.com</a>
-        </div>
-      </div>
+      <h2>How to play</h2>
+      <ul class="help">
+        <li class="keys-only"><kbd>←</kbd> <kbd>↑</kbd> <kbd>↓</kbd> <kbd>→</kbd> or <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> to steer</li>
+        <li class="keys-only"><kbd>Space</kbd> to play or pause</li>
+        <li class="touch-only">Swipe on the board or use the arrows to steer</li>
+        <li>Each mango makes you longer and a little faster</li>
+        <li>Every speed and edge setting has its own best score</li>
+      </ul>
     </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <p>&copy; <span id="year"></span> Business Name</p>
-      <p class="muted">Concept site by Your Name</p>
-    </div>
+  <p class="visually-hidden" id="announce" role="status"></p>
+
+  <footer class="footer">
+    <p>Built by Nokulunga Hlongwa · <a href="https://github.com/NokulungaH/snake-game">Code and tests on GitHub</a></p>
   </footer>
 
-  <script src="js/main.js" defer></script>
+  <script src="js/core.js"></script>
+  <script src="js/app.js"></script>
 </body>
 </html>
